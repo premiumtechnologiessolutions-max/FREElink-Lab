@@ -1,0 +1,31 @@
+name: Scientist benchmark
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'freelink/scientist.py'
+      - 'tests/test_scientist.py'
+      - 'freelink/transport.py'
+      - '.github/workflows/scientist.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scientist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: python -m freelink.scientist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: freelink-scientist
+          path: results/scientist.json
+          retention-days: 7
+          if-no-files-found: error
