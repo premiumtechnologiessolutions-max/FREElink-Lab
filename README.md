@@ -20,3 +20,6 @@ Open site/index.html for the standalone dashboard. GitHub Actions builds the das
 The baseline uses a synthetic 150 m coastal endpoint and 180 km sea path, not an actual home or remote station. It sweeps endpoint heights and effective Earth radius factors. Smooth-sea geometry is optimistic: no terrain, clutter, measured weather, antenna hardware, link budget, permission, or verified gateway. A clearance pass does not prove connectivity.
 
 See [methodology](docs/methodology.md), [terrain](docs/terrain-v02.md), [technology comparison](docs/comparison-v03.md), [transport](docs/transport-v04.md), [scientist](docs/scientist-v05.md), and [roadmap](docs/roadmap.md). Keep personal coordinates, credentials, and unpublished intellectual property out of this repository.
+
+## V1.0 decision
+[Feasibility report — HOLD physical deployment](docs/feasibility-v10.md). Software lab completed; physical access not demonstrated. [Research dashboard](https://premiumtechnologiessolutions-max.github.io/FREElink-Lab/).
