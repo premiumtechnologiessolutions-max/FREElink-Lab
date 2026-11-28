@@ -1,0 +1,30 @@
+name: Public DEM benchmark
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'freelink/dem_study.py'
+      - 'freelink/terrain.py'
+      - '.github/workflows/dem.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch public benchmark and evaluate
+        run: python -m freelink.dem_study
+      - uses: actions/upload-artifact@v4
+        with:
+          name: freelink-public-dem
+          path: results/dem.json
+          if-no-files-found: error
+          retention-days: 7
