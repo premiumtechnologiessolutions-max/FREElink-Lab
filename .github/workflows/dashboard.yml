@@ -7,7 +7,10 @@ on:
       publish:
         description: 'Deploy to GitHub Pages (enable Pages with Actions source first)'
         type: boolean
-        default: false
+        default: true
+concurrency:
+  group: freelink-pages
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -30,11 +33,11 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-pages-artifact@v3
-        if: ${{ inputs.publish == true || vars.PUBLISH_DASHBOARD == 'true' }}
+        if: ${{ github.event_name == 'push' || inputs.publish == true }}
         with:
           path: site/
   deploy:
-    if: ${{ inputs.publish == true || vars.PUBLISH_DASHBOARD == 'true' }}
+    if: ${{ github.event_name == 'push' || inputs.publish == true }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
